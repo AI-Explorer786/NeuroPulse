@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroPulse — Emotional AI Companion</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #00e0ff;
+    }
+    textarea {
+      width: 80%;
+      height: 120px;
+      border-radius: 12px;
+      border: none;
+      padding: 10px;
+      font-size: 1rem;
+      outline: none;
+      resize: none;
+    }
+    button {
+      background: #00e0ff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      color: #000;
+      font-size: 1rem;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #02c2e0;
+    }
+    #response {
+      width: 80%;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 20px;
+      font-size: 1rem;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>💫 NeuroPulse</h1>
+  <textarea id="user_input" placeholder="How are you feeling today?"></textarea>
+  <button onclick="send()">Ask NeuroPulse</button>
+  <div id="response"></div>
+
+  <script>
+    async function send() {
+      const text = document.getElementById("user_input").value;
+      const res = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "user_input=" + encodeURIComponent(text)
+      });
+      const data = await res.json();
+      document.getElementById("response").innerText = data.response;
+    }
+  </script>
+</body>
+</html>

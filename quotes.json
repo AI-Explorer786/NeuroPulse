@@ -1,0 +1,6 @@
+{
+  "sad": ["You're stronger than you think.", "This too shall pass."],
+  "anxious": ["Take 5 deep breaths and relax.", "One step at a time, you got this."],
+  "tired": ["Rest is progress. Take a short break."],
+  "neutral": ["Keep going! Small steps everyday."]
+}
